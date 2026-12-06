@@ -1,0 +1,52 @@
+{
+  "experiment": "1st_test",
+  "bearing": "Bearing_4",
+  "channels_1based": [
+    7,
+    8
+  ],
+  "documented_defect": "roller_element_defect",
+  "total_snapshots": 2156,
+  "evaluated_sequences": 2125,
+  "total_wall_clock_hours": 827.5588888888889,
+  "large_gap_count_gt_1h": 21,
+  "large_gap_total_hours": 483.9425,
+  "regression_metrics": {
+    "count": 2125,
+    "mae_hours": 305.46657109411325,
+    "rmse_hours": 383.6751815792642,
+    "mae_minutes": 18327.994265646794,
+    "rmse_minutes": 23020.51089475585,
+    "r2": -1.8174792908792452,
+    "mape_percent_above_5h": 94.85221350803333,
+    "mape_valid_count": 2121,
+    "mean_bias_hours": -305.3468964145955,
+    "median_abs_error_hours": 233.28941440582275,
+    "p90_abs_error_hours": 622.102783203125,
+    "max_abs_error_hours": 825.011962890625,
+    "nasa_phm_score": {
+      "formula": "sum(exp(-d/13.0)-1 if d<0 else exp(d/10.0)-1), d=y_pred-y_true",
+      "early_tau": 13.0,
+      "late_tau": 10.0,
+      "max_exp_arg_clip": 50.0,
+      "num_clipped_samples": 168,
+      "score_sum": 1.0683470830925898e+24,
+      "score_mean": 5.027515685141599e+20,
+      "early_prediction_fraction": 0.9887058823529412,
+      "late_prediction_fraction": 0.011294117647058824
+    }
+  },
+  "health_index_metrics": {
+    "monotonicity": 0.05243619489559165,
+    "spearman_rho_vs_time": -0.6608634663973373,
+    "diff_std": 0.6237173741138583,
+    "trend_stability": 0.9876698364548846,
+    "start_hi": 55.58903133723977,
+    "end_hi": 26.571889174312837,
+    "min_hi": 8.319597653539637,
+    "max_hi": 58.904277396976276
+  },
+  "final_snapshot_status": "CRITICAL",
+  "warning_trigger_count": 0,
+  "critical_trigger_count": 2154
+}

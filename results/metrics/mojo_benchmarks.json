@@ -1,0 +1,59 @@
+{
+  "mojo_available": true,
+  "mojo_load_error": null,
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3050",
+  "batches": {
+    "batch_1": {
+      "batch_size": 1,
+      "signal_length": 20480,
+      "python_scipy_ms": 2.9772,
+      "python_peak_tracemalloc_kb": 336.93,
+      "pytorch_cpu_ms": 0.2354,
+      "pytorch_cpu_max_abs_diff": 3.007382627373545e-07,
+      "pytorch_cuda_ms": 0.4419,
+      "pytorch_cuda_max_abs_diff": 2.7643969824353576e-07,
+      "mojo_cpu_backend": "mojo_cpu",
+      "mojo_cpu_ms": 0.3141,
+      "mojo_cpu_max_abs_diff": 1.760988954657705e-07,
+      "mojo_cpu_speedup_vs_python": 9.48,
+      "mojo_gpu_backend": "mojo_cuda",
+      "mojo_gpu_ms": 13.421,
+      "mojo_gpu_max_abs_diff": 1.760988954657705e-07,
+      "mojo_gpu_speedup_vs_python": 0.22
+    },
+    "batch_64": {
+      "batch_size": 64,
+      "signal_length": 20480,
+      "python_scipy_ms": 184.7885,
+      "python_peak_tracemalloc_kb": 393.69,
+      "pytorch_cpu_ms": 3.3472,
+      "pytorch_cpu_max_abs_diff": 8.890456153487492e-07,
+      "pytorch_cuda_ms": 5.1349,
+      "pytorch_cuda_max_abs_diff": 9.319486160563883e-07,
+      "mojo_cpu_backend": "mojo_cpu",
+      "mojo_cpu_ms": 3.1075,
+      "mojo_cpu_max_abs_diff": 2.347605381203266e-07,
+      "mojo_cpu_speedup_vs_python": 59.46,
+      "mojo_gpu_backend": "mojo_cuda",
+      "mojo_gpu_ms": 40.0933,
+      "mojo_gpu_max_abs_diff": 2.347605381203266e-07,
+      "mojo_gpu_speedup_vs_python": 4.61
+    }
+  },
+  "results": {
+    "time_stats_b64": {
+      "python_ms": 184.7885,
+      "mojo_ms": 3.1075
+    },
+    "window_rms_b64": {
+      "python_ms": 2.738,
+      "mojo_ms": 1.569,
+      "max_abs_diff": 7.411782382282794e-09
+    },
+    "time_stats_b64_gpu": {
+      "python_ms": 5.1349,
+      "mojo_ms": 40.0933
+    }
+  }
+}

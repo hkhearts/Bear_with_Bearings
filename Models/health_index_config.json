@@ -1,0 +1,15 @@
+{
+  "healthy_ae_median": 0.1267753541469574,
+  "healthy_ae_scale": 0.15269305813181933,
+  "healthy_rms_median": 0.07732266473953077,
+  "healthy_rms_scale": 0.0013723741581730532,
+  "healthy_kurt_median": 0.40962780617356787,
+  "healthy_kurt_scale": 0.09444975796240206,
+  "eol_score_reference": 104.97652085539022,
+  "healthy_score_reference": 0.3279953751481281,
+  "weight_ae": 0.55,
+  "weight_rms": 0.3,
+  "weight_kurt": 0.15,
+  "ema_alpha": 0.25,
+  "steepness": 0.9
+}

@@ -1,0 +1,11 @@
+# Dataset inspection only
+.venv/bin/python main.py --mode inspect
+
+# Training and model saving only
+.venv/bin/python main.py --mode train
+
+# Independent evaluation on Set 1 Bearings 3 & 4 using saved Models/
+.venv/bin/python main.py --mode evaluate
+
+# Standalone inference check (e.g., forcing CPU)
+.venv/bin/python main.py --mode infer --device cpu

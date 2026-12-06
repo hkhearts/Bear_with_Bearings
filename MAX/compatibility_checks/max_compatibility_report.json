@@ -1,0 +1,19 @@
+{
+  "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python_version": "3.12.16",
+  "torch_version": "2.11.0+cu128",
+  "torch_cuda_available": true,
+  "torch_cuda_version": "12.8",
+  "gpu_name": "NVIDIA GeForce RTX 3050",
+  "gpu_compute_capability": "8.6",
+  "modular_version": "26.7.0",
+  "max_version": "26.7.0",
+  "mojo_version": "1.2.0",
+  "max_driver_cpu": true,
+  "max_driver_accelerator_count": 1,
+  "max_graph_cpu_ok": true,
+  "max_graph_gpu_ok": true,
+  "mojo_custom_op_library_ok": true,
+  "errors": [],
+  "mojo_cli_version": "Mojo 1.2.0 (2016d0cd)"
+}

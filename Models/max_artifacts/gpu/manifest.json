@@ -1,0 +1,36 @@
+{
+  "graphs": [
+    {
+      "key": "bearing_autoencoder_max-788c30caaaa3.mef",
+      "name": "bearing_autoencoder_max",
+      "signature": {
+        "inputs": [
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(37)], device=gpu:0)"
+        ],
+        "outputs": [
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(37)], device=gpu:0)",
+          "TensorType(dtype=float32, shape=[Dim('batch')], device=gpu:0)"
+        ]
+      },
+      "fingerprint": "819a5e846331861d3ac77e8a5a83bb671a991a1af1cf63c7768383a9c7a542ce"
+    },
+    {
+      "key": "bearing_gru_step_max-96bb790bf90f.mef",
+      "name": "bearing_gru_step_max",
+      "signature": {
+        "inputs": [
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(39)], device=gpu:0)",
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(32)], device=gpu:0)",
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(32)], device=gpu:0)"
+        ],
+        "outputs": [
+          "TensorType(dtype=float32, shape=[Dim('batch')], device=gpu:0)",
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(32)], device=gpu:0)",
+          "TensorType(dtype=float32, shape=[Dim('batch'), Dim(32)], device=gpu:0)"
+        ]
+      },
+      "fingerprint": "f732542c7309dbc720a25e506eb5e1f407a23ca721ffafb00c923aaca37fafbb"
+    }
+  ],
+  "artifacts": []
+}

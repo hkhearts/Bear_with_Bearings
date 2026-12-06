@@ -1,0 +1,28 @@
+{
+  "targets": {
+    "cpu": {
+      "compiled": true,
+      "device": "Device(type=cpu,id=0)",
+      "ae_mse_max_abs_diff_vs_pytorch": 1.7881393432617188e-07,
+      "gru_rul_max_abs_diff_vs_pytorch": 9.5367431640625e-07,
+      "batch32_latency_ms": 14.134,
+      "exported_mef_files": [
+        "bearing_autoencoder_max-64d14afbc643.mef",
+        "bearing_gru_step_max-00f6617a4312.mef",
+        "bearing_gru_step_max-adfedd0eee93.mef"
+      ]
+    },
+    "gpu": {
+      "compiled": true,
+      "device": "Device(type=gpu,id=0)",
+      "ae_mse_max_abs_diff_vs_pytorch": 2.384185791015625e-07,
+      "gru_rul_max_abs_diff_vs_pytorch": 3.814697265625e-06,
+      "batch32_latency_ms": 29.1049,
+      "exported_mef_files": [
+        "bearing_autoencoder_max-788c30caaaa3.mef",
+        "bearing_gru_step_max-26ab256e3304.mef",
+        "bearing_gru_step_max-96bb790bf90f.mef"
+      ]
+    }
+  }
+}

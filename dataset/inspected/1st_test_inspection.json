@@ -1,0 +1,257 @@
+{
+  "experiment": "1st_test",
+  "readme_set_id": "Set No. 1",
+  "bearing_channels_1based": {
+    "Bearing_1": [
+      1,
+      2
+    ],
+    "Bearing_2": [
+      3,
+      4
+    ],
+    "Bearing_3": [
+      5,
+      6
+    ],
+    "Bearing_4": [
+      7,
+      8
+    ]
+  },
+  "documented_failures": {
+    "Bearing_3": "inner_race_defect",
+    "Bearing_4": "roller_element_defect"
+  },
+  "documented_file_count": 2156,
+  "actual_valid_snapshot_count": 2156,
+  "file_count_matches_readme": true,
+  "ignored_non_snapshot_files": [],
+  "expected_samples_per_snapshot": 20480,
+  "observed_row_counts": [
+    20480
+  ],
+  "expected_channels": 8,
+  "observed_col_counts": [
+    8
+  ],
+  "sampling_rate_hz": 20000,
+  "malformed_files_count": 0,
+  "malformed_files": [],
+  "nan_files_count": 0,
+  "nan_files": [],
+  "inf_files_count": 0,
+  "inf_files": [],
+  "all_zero_snapshots_count": 0,
+  "all_zero_snapshots": [],
+  "zero_channel_snapshots_count": 0,
+  "zero_channel_snapshots": [],
+  "flatline_channel_snapshots_count": 0,
+  "flatline_channel_snapshots": [],
+  "timestamp_and_interval_summary": {
+    "count": 2156,
+    "start_timestamp": "2003-10-22T12:06:24",
+    "end_timestamp": "2003-11-25T23:39:56",
+    "duration_seconds": 2979212.0,
+    "duration_hours": 827.5589,
+    "min_delta_seconds": 13.0,
+    "max_delta_seconds": 534333.0,
+    "median_delta_seconds": 600.0,
+    "non_nominal_interval_count": 193,
+    "large_gap_count_gt_1h": 21,
+    "large_gaps_gt_1h": [
+      {
+        "from": "2003-10-23T10:14:13",
+        "to": "2003-10-29T14:39:46",
+        "delta_seconds": 534333.0,
+        "delta_hours": 148.4258
+      },
+      {
+        "from": "2003-10-30T03:39:46",
+        "to": "2003-10-31T00:09:46",
+        "delta_seconds": 73800.0,
+        "delta_hours": 20.5
+      },
+      {
+        "from": "2003-10-31T10:09:46",
+        "to": "2003-10-31T12:05:51",
+        "delta_seconds": 6965.0,
+        "delta_hours": 1.9347
+      },
+      {
+        "from": "2003-11-01T23:51:44",
+        "to": "2003-11-03T09:53:55",
+        "delta_seconds": 122531.0,
+        "delta_hours": 34.0364
+      },
+      {
+        "from": "2003-11-03T14:21:44",
+        "to": "2003-11-07T14:51:44",
+        "delta_seconds": 347400.0,
+        "delta_hours": 96.5
+      },
+      {
+        "from": "2003-11-07T22:41:44",
+        "to": "2003-11-08T10:22:19",
+        "delta_seconds": 42035.0,
+        "delta_hours": 11.6764
+      },
+      {
+        "from": "2003-11-09T18:15:58",
+        "to": "2003-11-09T22:02:15",
+        "delta_seconds": 13577.0,
+        "delta_hours": 3.7714
+      },
+      {
+        "from": "2003-11-10T16:25:58",
+        "to": "2003-11-14T11:02:17",
+        "delta_seconds": 326179.0,
+        "delta_hours": 90.6053
+      },
+      {
+        "from": "2003-11-16T20:28:46",
+        "to": "2003-11-17T10:18:56",
+        "delta_seconds": 49810.0,
+        "delta_hours": 13.8361
+      },
+      {
+        "from": "2003-11-18T19:12:30",
+        "to": "2003-11-19T09:06:09",
+        "delta_seconds": 50019.0,
+        "delta_hours": 13.8942
+      },
+      {
+        "from": "2003-11-19T09:22:30",
+        "to": "2003-11-19T11:04:17",
+        "delta_seconds": 6107.0,
+        "delta_hours": 1.6964
+      },
+      {
+        "from": "2003-11-19T22:16:07",
+        "to": "2003-11-20T11:50:35",
+        "delta_seconds": 48868.0,
+        "delta_hours": 13.5744
+      },
+      {
+        "from": "2003-11-20T20:39:03",
+        "to": "2003-11-20T23:40:19",
+        "delta_seconds": 10876.0,
+        "delta_hours": 3.0211
+      },
+      {
+        "from": "2003-11-21T08:14:03",
+        "to": "2003-11-21T10:29:21",
+        "delta_seconds": 8118.0,
+        "delta_hours": 2.255
+      },
+      {
+        "from": "2003-11-21T13:18:36",
+        "to": "2003-11-21T14:58:36",
+        "delta_seconds": 6000.0,
+        "delta_hours": 1.6667
+      },
+      {
+        "from": "2003-11-21T15:28:36",
+        "to": "2003-11-21T16:40:54",
+        "delta_seconds": 4338.0,
+        "delta_hours": 1.205
+      },
+      {
+        "from": "2003-11-22T20:16:56",
+        "to": "2003-11-22T23:14:58",
+        "delta_seconds": 10682.0,
+        "delta_hours": 2.9672
+      },
+      {
+        "from": "2003-11-23T17:36:56",
+        "to": "2003-11-23T20:01:11",
+        "delta_seconds": 8655.0,
+        "delta_hours": 2.4042
+      },
+      {
+        "from": "2003-11-24T10:51:24",
+        "to": "2003-11-24T12:53:55",
+        "delta_seconds": 7351.0,
+        "delta_hours": 2.0419
+      },
+      {
+        "from": "2003-11-24T23:57:32",
+        "to": "2003-11-25T10:47:32",
+        "delta_seconds": 39000.0,
+        "delta_hours": 10.8333
+      },
+      {
+        "from": "2003-11-25T16:07:32",
+        "to": "2003-11-25T23:13:21",
+        "delta_seconds": 25549.0,
+        "delta_hours": 7.0969
+      }
+    ]
+  },
+  "amplitude_distributions": {
+    "ch1": {
+      "sample_count": 44154880,
+      "min": -1.042,
+      "max": 0.701,
+      "abs_max": 1.042,
+      "mean": -0.11594616662982561,
+      "std": 0.09888997671304106
+    },
+    "ch2": {
+      "sample_count": 44154880,
+      "min": -1.086,
+      "max": 1.025,
+      "abs_max": 1.086,
+      "mean": -0.11570336506406441,
+      "std": 0.08933113876531804
+    },
+    "ch3": {
+      "sample_count": 44154880,
+      "min": -0.991,
+      "max": 0.728,
+      "abs_max": 0.991,
+      "mean": -0.11576013998905588,
+      "std": 0.09482668415262574
+    },
+    "ch4": {
+      "sample_count": 44154880,
+      "min": -0.83,
+      "max": 0.552,
+      "abs_max": 0.83,
+      "mean": -0.11565086590655324,
+      "std": 0.07862779366957937
+    },
+    "ch5": {
+      "sample_count": 44154880,
+      "min": -5.0,
+      "max": 4.998,
+      "abs_max": 5.0,
+      "mean": -0.11276051605167893,
+      "std": 0.11811064094537163
+    },
+    "ch6": {
+      "sample_count": 44154880,
+      "min": -5.0,
+      "max": 4.724,
+      "abs_max": 5.0,
+      "mean": -0.11287681239310282,
+      "std": 0.12156716204659901
+    },
+    "ch7": {
+      "sample_count": 44154880,
+      "min": -3.975,
+      "max": 3.938,
+      "abs_max": 3.975,
+      "mean": -0.11284920550118,
+      "std": 0.09633911336060702
+    },
+    "ch8": {
+      "sample_count": 44154880,
+      "min": -3.801,
+      "max": 3.596,
+      "abs_max": 3.801,
+      "mean": -0.11272051059814758,
+      "std": 0.09893755140696857
+    }
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.mojoc
+*.mef
+.pytest_cache/
+.mojo_cache/
+Dataset/
+dataset/raw/
+dataset/processed/
+dataset/features/
+results/logs/
+*.Zone.Identifier

@@ -1,0 +1,268 @@
+{
+  "model_version": "1.0.0",
+  "training_metadata": {
+    "created_utc": "2026-12-06T14:00:13.091335+00:00",
+    "training_experiment": "2nd_test",
+    "training_bearing": "Bearing_1 (Channel 1, outer_race_failure)",
+    "evaluation_bearings_unseen_during_training": [
+      "1st_test Bearing_3 (Channels 5 & 6)",
+      "1st_test Bearing_4 (Channels 7 & 8)"
+    ],
+    "pipeline_config": {
+      "seed": 42,
+      "sampling_rate_hz": 20000,
+      "expected_snapshot_length": 20480,
+      "nominal_rpm": 2000.0,
+      "kurtosis_convention": "excess",
+      "train_fraction": 0.8,
+      "val_fraction": 0.2,
+      "baseline_max_fraction": 0.55,
+      "baseline_min_fraction": 0.2,
+      "threshold_std_warning": 3.0,
+      "threshold_std_critical": 6.0,
+      "threshold_quantile_warning": 0.99,
+      "threshold_quantile_critical": 0.999,
+      "threshold_hysteresis_count": 3,
+      "ae_latent_dims": [
+        4,
+        6,
+        8
+      ],
+      "ae_hidden_dims": [
+        [
+          32,
+          16
+        ],
+        [
+          64,
+          32
+        ]
+      ],
+      "ae_learning_rates": [
+        0.001,
+        0.0005
+      ],
+      "ae_batch_size": 32,
+      "ae_max_epochs": 120,
+      "ae_patience": 15,
+      "ae_weight_decay": 0.0001,
+      "gru_seq_lengths": [
+        16,
+        24,
+        32
+      ],
+      "gru_hidden_dims": [
+        32,
+        64
+      ],
+      "gru_num_layers": [
+        1,
+        2
+      ],
+      "gru_dropouts": [
+        0.1,
+        0.2
+      ],
+      "gru_learning_rates": [
+        0.002,
+        0.001
+      ],
+      "gru_batch_sizes": [
+        32
+      ],
+      "gru_max_epochs": 120,
+      "gru_patience": 18,
+      "gru_weight_decay": 0.0001,
+      "grad_clip_norm": 1.0,
+      "use_amp": true,
+      "rul_unit": "hours",
+      "evaluate_capped_rul_hours": [
+        null,
+        100.0
+      ],
+      "dual_channel_strategy": "rms_dominant_channel_per_snapshot_mean_features"
+    },
+    "threshold_validation": {
+      "baseline_diagnostics": {
+        "core_end": 196,
+        "max_end": 541,
+        "selected_end": 541,
+        "selected_fraction": 0.5498,
+        "core_rms_median": 0.07735937689253158,
+        "core_rms_robust_std": 0.0012572472861831774,
+        "core_kurtosis_median": 0.4409096582279677,
+        "core_kurtosis_robust_std": 0.10736693444159429
+      },
+      "parametric_false_alarm_rate": 0.022181146025878003,
+      "robust_false_alarm_rate": 0.012939001848428836,
+      "selected_method": "robust_quantile_mad"
+    },
+    "autoencoder_best": {
+      "arch_config": {
+        "input_dim": 37,
+        "hidden_dims": [
+          32,
+          16
+        ],
+        "latent_dim": 8,
+        "dropout": 0.05
+      },
+      "hyperparams": {
+        "hidden_dims": [
+          32,
+          16
+        ],
+        "latent_dim": 8,
+        "dropout": 0.05,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 32,
+        "max_epochs": 120,
+        "patience": 15,
+        "amp_enabled": true
+      },
+      "best_epoch": 119,
+      "best_val_loss": 0.24566908768557627
+    },
+    "gru_best": {
+      "arch_config": {
+        "input_dim": 39,
+        "hidden_dim": 32,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "fc_dim": 16
+      },
+      "hyperparams": {
+        "seq_length": 32,
+        "hidden_dim": 32,
+        "num_layers": 2,
+        "dropout": 0.2,
+        "fc_dim": 16,
+        "lr": 0.001,
+        "weight_decay": 0.0001,
+        "batch_size": 32,
+        "max_epochs": 120,
+        "patience": 18,
+        "grad_clip_norm": 1.0,
+        "amp_enabled": true
+      },
+      "best_epoch": 9,
+      "cap_hours": null,
+      "val_metrics": {
+        "count": 166,
+        "mae_hours": 6.921162777546659,
+        "rmse_hours": 7.993563327474869,
+        "mae_minutes": 415.26976665279955,
+        "rmse_minutes": 479.61379964849215,
+        "r2": -0.0017611181081615968,
+        "mape_percent_above_5h": 41.6866951961121,
+        "mape_valid_count": 136,
+        "mean_bias_hours": -0.3925377375569688,
+        "median_abs_error_hours": 6.920042037963867,
+        "p90_abs_error_hours": 12.408698081970215,
+        "max_abs_error_hours": 14.128487586975098,
+        "nasa_phm_score": {
+          "formula": "sum(exp(-d/13.0)-1 if d<0 else exp(d/10.0)-1), d=y_pred-y_true",
+          "early_tau": 13.0,
+          "late_tau": 10.0,
+          "max_exp_arg_clip": 50.0,
+          "num_clipped_samples": 0,
+          "score_sum": 159.0012514820633,
+          "score_mean": 0.9578388643497789,
+          "early_prediction_fraction": 0.5120481927710844,
+          "late_prediction_fraction": 0.4879518072289157
+        }
+      }
+    },
+    "set2_health_index_metrics": {
+      "monotonicity": 0.03560528992878942,
+      "spearman_rho_vs_time": -0.8340917385881188,
+      "diff_std": 0.7122814517697666,
+      "trend_stability": 0.9925956468459107,
+      "start_hi": 98.5303232943241,
+      "end_hi": 12.454921813669644,
+      "min_hi": 3.802339387825624,
+      "max_hi": 100.0
+    },
+    "environment": {
+      "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+      "python_version": "3.12.16",
+      "cuda_info": {
+        "torch_version": "2.11.0+cu128",
+        "cuda_available": true,
+        "cuda_version_compiled": "12.8",
+        "cudnn_version": 91900,
+        "device_count": 1,
+        "device_name": "NVIDIA GeForce RTX 3050",
+        "compute_capability": "8.6",
+        "total_vram_mb": 8191.5,
+        "smoke_test_passed": true,
+        "smoke_test_device": "cuda:0",
+        "fallback_reason": null,
+        "smoke_test_peak_vram_mb": 17.265
+      },
+      "max_mojo_compat": {
+        "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+        "python_version": "3.12.16",
+        "torch_version": "2.11.0+cu128",
+        "torch_cuda_available": true,
+        "torch_cuda_version": "12.8",
+        "gpu_name": "NVIDIA GeForce RTX 3050",
+        "gpu_compute_capability": "8.6",
+        "modular_version": "26.7.0",
+        "max_version": "26.7.0",
+        "mojo_version": "1.2.0",
+        "max_driver_cpu": true,
+        "max_driver_accelerator_count": 1,
+        "max_graph_cpu_ok": true,
+        "max_graph_gpu_ok": true,
+        "mojo_custom_op_library_ok": true,
+        "errors": [],
+        "mojo_cli_version": "Mojo 1.2.0 (2016d0cd)"
+      },
+      "onnx_exports": {
+        "autoencoder_onnx": "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/Models/exports/autoencoder.onnx",
+        "gru_rul_onnx": "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/Models/exports/gru_rul.onnx"
+      },
+      "max_compilation": {
+        "targets": {
+          "cpu": {
+            "compiled": true,
+            "device": "Device(type=cpu,id=0)",
+            "ae_mse_max_abs_diff_vs_pytorch": 1.7881393432617188e-07,
+            "gru_rul_max_abs_diff_vs_pytorch": 9.5367431640625e-07,
+            "batch32_latency_ms": 14.134,
+            "exported_mef_files": [
+              "bearing_autoencoder_max-64d14afbc643.mef",
+              "bearing_gru_step_max-00f6617a4312.mef",
+              "bearing_gru_step_max-adfedd0eee93.mef"
+            ]
+          },
+          "gpu": {
+            "compiled": true,
+            "device": "Device(type=gpu,id=0)",
+            "ae_mse_max_abs_diff_vs_pytorch": 2.384185791015625e-07,
+            "gru_rul_max_abs_diff_vs_pytorch": 3.814697265625e-06,
+            "batch32_latency_ms": 29.1049,
+            "exported_mef_files": [
+              "bearing_autoencoder_max-788c30caaaa3.mef",
+              "bearing_gru_step_max-26ab256e3304.mef",
+              "bearing_gru_step_max-96bb790bf90f.mef"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "artifact_checksums_sha256": {
+    "autoencoder_best.pt": "3a1359ab2622052995601b01aa0c4e1438677501456de22af46eefc314db0a22",
+    "gru_rul_best.pt": "ce66a604355aa4bf0cd0659a5dceb91458ca751c523e57c01d046600c6980e14",
+    "model_bundle.pt": "931531753a1994073b9bb35397978cc4a2693276c224f1ebd7bc6d993aac835a",
+    "scaler.pkl": "e9c08efed10be3dcb2562c2315a11c265236c7729ae8de95ac2541d3a62fe1e4",
+    "gru_scaler.pkl": "3d14eba4c6d7c26fcb9aef8afe9bcec9da1cb2cc7fd70e399375238296ecc635",
+    "threshold_config.json": "753c8c36cc686b71768d6732a1ba5c72cba3a3ad0b8da40f7fb6145a3b5f8dd6",
+    "health_index_config.json": "2b0320288c0116eab5b954d2670f26a4b92e2d084e3313f83c589152634bafae",
+    "feature_schema.json": "395c332c4878462cd9a920253162f256bd593fa6f3d0dea8123afc6ef087e415",
+    "model_config.json": "f6e07f43540053d573f9f255d0da2873b1f3bd2e9933d96e848bbe9c442f3235"
+  }
+}

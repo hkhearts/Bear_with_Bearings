@@ -1,0 +1,93 @@
+{
+  "experiment": "2nd_test",
+  "readme_set_id": "Set No. 2",
+  "bearing_channels_1based": {
+    "Bearing_1": [
+      1
+    ],
+    "Bearing_2": [
+      2
+    ],
+    "Bearing_3": [
+      3
+    ],
+    "Bearing_4": [
+      4
+    ]
+  },
+  "documented_failures": {
+    "Bearing_1": "outer_race_failure"
+  },
+  "documented_file_count": 984,
+  "actual_valid_snapshot_count": 984,
+  "file_count_matches_readme": true,
+  "ignored_non_snapshot_files": [],
+  "expected_samples_per_snapshot": 20480,
+  "observed_row_counts": [
+    20480
+  ],
+  "expected_channels": 4,
+  "observed_col_counts": [
+    4
+  ],
+  "sampling_rate_hz": 20000,
+  "malformed_files_count": 0,
+  "malformed_files": [],
+  "nan_files_count": 0,
+  "nan_files": [],
+  "inf_files_count": 0,
+  "inf_files": [],
+  "all_zero_snapshots_count": 0,
+  "all_zero_snapshots": [],
+  "zero_channel_snapshots_count": 0,
+  "zero_channel_snapshots": [],
+  "flatline_channel_snapshots_count": 0,
+  "flatline_channel_snapshots": [],
+  "timestamp_and_interval_summary": {
+    "count": 984,
+    "start_timestamp": "2004-02-12T10:32:39",
+    "end_timestamp": "2004-02-19T06:22:39",
+    "duration_seconds": 589800.0,
+    "duration_hours": 163.8333,
+    "min_delta_seconds": 600.0,
+    "max_delta_seconds": 600.0,
+    "median_delta_seconds": 600.0,
+    "non_nominal_interval_count": 0,
+    "large_gap_count_gt_1h": 0,
+    "large_gaps_gt_1h": []
+  },
+  "amplitude_distributions": {
+    "ch1": {
+      "sample_count": 20152320,
+      "min": -5.0,
+      "max": 4.998,
+      "abs_max": 5.0,
+      "mean": -0.0019428653375889245,
+      "std": 0.1210052363203543
+    },
+    "ch2": {
+      "sample_count": 20152320,
+      "min": -0.884,
+      "max": 1.118,
+      "abs_max": 1.118,
+      "mean": -0.0015596191406249994,
+      "std": 0.09983305841630806
+    },
+    "ch3": {
+      "sample_count": 20152320,
+      "min": -1.035,
+      "max": 1.284,
+      "abs_max": 1.284,
+      "mean": -0.0016381467741679368,
+      "std": 0.10553470599027787
+    },
+    "ch4": {
+      "sample_count": 20152320,
+      "min": -0.566,
+      "max": 0.706,
+      "abs_max": 0.706,
+      "mean": -0.0029590703700616188,
+      "std": 0.06141668477399688
+    }
+  }
+}

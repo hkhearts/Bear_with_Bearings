@@ -1,0 +1,118 @@
+{
+  "experiment": "4th_test",
+  "readme_set_id": "Set No. 3 (extracted as 4th_test/txt from 3rd_test.rar)",
+  "bearing_channels_1based": {
+    "Bearing_1": [
+      1
+    ],
+    "Bearing_2": [
+      2
+    ],
+    "Bearing_3": [
+      3
+    ],
+    "Bearing_4": [
+      4
+    ]
+  },
+  "documented_failures": {
+    "Bearing_3": "outer_race_failure"
+  },
+  "documented_file_count": 4448,
+  "actual_valid_snapshot_count": 6324,
+  "file_count_matches_readme": false,
+  "ignored_non_snapshot_files": [],
+  "expected_samples_per_snapshot": 20480,
+  "observed_row_counts": [
+    20480
+  ],
+  "expected_channels": 4,
+  "observed_col_counts": [
+    4
+  ],
+  "sampling_rate_hz": 20000,
+  "malformed_files_count": 0,
+  "malformed_files": [],
+  "nan_files_count": 0,
+  "nan_files": [],
+  "inf_files_count": 0,
+  "inf_files": [],
+  "all_zero_snapshots_count": 0,
+  "all_zero_snapshots": [],
+  "zero_channel_snapshots_count": 0,
+  "zero_channel_snapshots": [],
+  "flatline_channel_snapshots_count": 0,
+  "flatline_channel_snapshots": [],
+  "timestamp_and_interval_summary": {
+    "count": 6324,
+    "start_timestamp": "2004-03-04T09:27:46",
+    "end_timestamp": "2004-04-18T02:42:55",
+    "duration_seconds": 3863709.0,
+    "duration_hours": 1073.2525,
+    "min_delta_seconds": 62.0,
+    "max_delta_seconds": 27117.0,
+    "median_delta_seconds": 600.0,
+    "non_nominal_interval_count": 8,
+    "large_gap_count_gt_1h": 4,
+    "large_gaps_gt_1h": [
+      {
+        "from": "2004-03-15T07:32:46",
+        "to": "2004-03-15T12:02:57",
+        "delta_seconds": 16211.0,
+        "delta_hours": 4.5031
+      },
+      {
+        "from": "2004-03-19T03:05:20",
+        "to": "2004-03-19T10:37:17",
+        "delta_seconds": 27117.0,
+        "delta_hours": 7.5325
+      },
+      {
+        "from": "2004-04-04T01:51:57",
+        "to": "2004-04-04T03:01:57",
+        "delta_seconds": 4200.0,
+        "delta_hours": 1.1667
+      },
+      {
+        "from": "2004-04-15T03:01:57",
+        "to": "2004-04-15T10:21:53",
+        "delta_seconds": 26396.0,
+        "delta_hours": 7.3322
+      }
+    ]
+  },
+  "amplitude_distributions": {
+    "ch1": {
+      "sample_count": 129515520,
+      "min": -1.072,
+      "max": 0.964,
+      "abs_max": 1.072,
+      "mean": -0.0023666815297502725,
+      "std": 0.07441602836648442
+    },
+    "ch2": {
+      "sample_count": 129515520,
+      "min": -1.292,
+      "max": 0.962,
+      "abs_max": 1.292,
+      "mean": -0.0019216493436462346,
+      "std": 0.08183450843650096
+    },
+    "ch3": {
+      "sample_count": 129515520,
+      "min": -5.0,
+      "max": 4.998,
+      "abs_max": 5.0,
+      "mean": -0.0020730608424380384,
+      "std": 0.07862205481870087
+    },
+    "ch4": {
+      "sample_count": 129515520,
+      "min": -1.104,
+      "max": 1.082,
+      "abs_max": 1.104,
+      "mean": -0.0033455509115818886,
+      "std": 0.057355900451763406
+    }
+  }
+}

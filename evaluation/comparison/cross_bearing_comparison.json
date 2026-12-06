@@ -1,0 +1,361 @@
+{
+  "dataset_inspection_status": "verified",
+  "training_bearing": "2nd_test Bearing_1 (Channel 1, outer_race_failure)",
+  "evaluation_bearings": [
+    "1st_test Bearing_3 (Channels 5 & 6, inner_race_defect)",
+    "1st_test Bearing_4 (Channels 7 & 8, roller_element_defect)"
+  ],
+  "unused_inventoried_experiment": "4th_test (Set No. 3 in Readme)",
+  "execution_device": "cuda:0",
+  "cuda_info": {
+    "torch_version": "2.11.0+cu128",
+    "cuda_available": true,
+    "cuda_version_compiled": "12.8",
+    "cudnn_version": 91900,
+    "device_count": 1,
+    "device_name": "NVIDIA GeForce RTX 3050",
+    "compute_capability": "8.6",
+    "total_vram_mb": 8191.5,
+    "smoke_test_passed": true,
+    "smoke_test_device": "cuda:0",
+    "fallback_reason": null,
+    "smoke_test_peak_vram_mb": 17.265
+  },
+  "max_mojo_compat": {
+    "os": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python_version": "3.12.16",
+    "torch_version": "2.11.0+cu128",
+    "torch_cuda_available": true,
+    "torch_cuda_version": "12.8",
+    "gpu_name": "NVIDIA GeForce RTX 3050",
+    "gpu_compute_capability": "8.6",
+    "modular_version": "26.7.0",
+    "max_version": "26.7.0",
+    "mojo_version": "1.2.0",
+    "max_driver_cpu": true,
+    "max_driver_accelerator_count": 1,
+    "max_graph_cpu_ok": true,
+    "max_graph_gpu_ok": true,
+    "mojo_custom_op_library_ok": true,
+    "errors": [],
+    "mojo_cli_version": "Mojo 1.2.0 (2016d0cd)"
+  },
+  "autoencoder_summary": {
+    "best_epoch": 119,
+    "best_val_loss": 0.24566908768557627,
+    "arch": {
+      "input_dim": 37,
+      "hidden_dims": [
+        32,
+        16
+      ],
+      "latent_dim": 8,
+      "dropout": 0.05
+    }
+  },
+  "gru_summary": {
+    "best_epoch": 9,
+    "seq_length": 32,
+    "cap_hours": null,
+    "arch": {
+      "input_dim": 39,
+      "hidden_dim": 32,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "fc_dim": 16
+    },
+    "chronological_val_metrics": {
+      "count": 166,
+      "mae_hours": 6.921162777546659,
+      "rmse_hours": 7.993563327474869,
+      "mae_minutes": 415.26976665279955,
+      "rmse_minutes": 479.61379964849215,
+      "r2": -0.0017611181081615968,
+      "mape_percent_above_5h": 41.6866951961121,
+      "mape_valid_count": 136,
+      "mean_bias_hours": -0.3925377375569688,
+      "median_abs_error_hours": 6.920042037963867,
+      "p90_abs_error_hours": 12.408698081970215,
+      "max_abs_error_hours": 14.128487586975098,
+      "nasa_phm_score": {
+        "formula": "sum(exp(-d/13.0)-1 if d<0 else exp(d/10.0)-1), d=y_pred-y_true",
+        "early_tau": 13.0,
+        "late_tau": 10.0,
+        "max_exp_arg_clip": 50.0,
+        "num_clipped_samples": 0,
+        "score_sum": 159.0012514820633,
+        "score_mean": 0.9578388643497789,
+        "early_prediction_fraction": 0.5120481927710844,
+        "late_prediction_fraction": 0.4879518072289157
+      }
+    }
+  },
+  "set2_health_index_metrics": {
+    "monotonicity": 0.03560528992878942,
+    "spearman_rho_vs_time": -0.8340917385881188,
+    "diff_std": 0.7122814517697666,
+    "trend_stability": 0.9925956468459107,
+    "start_hi": 98.5303232943241,
+    "end_hi": 12.454921813669644,
+    "min_hi": 3.802339387825624,
+    "max_hi": 100.0
+  },
+  "bearing3_evaluation": {
+    "experiment": "1st_test",
+    "bearing": "Bearing_3",
+    "channels_1based": [
+      5,
+      6
+    ],
+    "documented_defect": "inner_race_defect",
+    "total_snapshots": 2156,
+    "evaluated_sequences": 2125,
+    "total_wall_clock_hours": 827.5588888888889,
+    "large_gap_count_gt_1h": 21,
+    "large_gap_total_hours": 483.9425,
+    "regression_metrics": {
+      "count": 2125,
+      "mae_hours": 298.7172584317081,
+      "rmse_hours": 377.0633141881769,
+      "mae_minutes": 17923.035505902488,
+      "rmse_minutes": 22623.798851290612,
+      "r2": -1.7212088754084442,
+      "mape_percent_above_5h": 90.72914403720586,
+      "mape_valid_count": 2121,
+      "mean_bias_hours": -298.5752347208542,
+      "median_abs_error_hours": 230.41135692596436,
+      "p90_abs_error_hours": 609.5695983886719,
+      "max_abs_error_hours": 825.011962890625,
+      "nasa_phm_score": {
+        "formula": "sum(exp(-d/13.0)-1 if d<0 else exp(d/10.0)-1), d=y_pred-y_true",
+        "early_tau": 13.0,
+        "late_tau": 10.0,
+        "max_exp_arg_clip": 50.0,
+        "num_clipped_samples": 137,
+        "score_sum": 8.63047655838005e+23,
+        "score_mean": 4.0614007333553177e+20,
+        "early_prediction_fraction": 0.9825882352941177,
+        "late_prediction_fraction": 0.017411764705882352
+      }
+    },
+    "health_index_metrics": {
+      "monotonicity": 0.030162412993039442,
+      "spearman_rho_vs_time": -0.8946742382249013,
+      "diff_std": 0.6804429826256102,
+      "trend_stability": 0.9843384331772416,
+      "start_hi": 49.45671080997516,
+      "end_hi": 6.020185681724512,
+      "min_hi": 6.020185681724512,
+      "max_hi": 49.46685933361175
+    },
+    "final_snapshot_status": "CRITICAL",
+    "warning_trigger_count": 0,
+    "critical_trigger_count": 2154
+  },
+  "bearing4_evaluation": {
+    "experiment": "1st_test",
+    "bearing": "Bearing_4",
+    "channels_1based": [
+      7,
+      8
+    ],
+    "documented_defect": "roller_element_defect",
+    "total_snapshots": 2156,
+    "evaluated_sequences": 2125,
+    "total_wall_clock_hours": 827.5588888888889,
+    "large_gap_count_gt_1h": 21,
+    "large_gap_total_hours": 483.9425,
+    "regression_metrics": {
+      "count": 2125,
+      "mae_hours": 305.46657109411325,
+      "rmse_hours": 383.6751815792642,
+      "mae_minutes": 18327.994265646794,
+      "rmse_minutes": 23020.51089475585,
+      "r2": -1.8174792908792452,
+      "mape_percent_above_5h": 94.85221350803333,
+      "mape_valid_count": 2121,
+      "mean_bias_hours": -305.3468964145955,
+      "median_abs_error_hours": 233.28941440582275,
+      "p90_abs_error_hours": 622.102783203125,
+      "max_abs_error_hours": 825.011962890625,
+      "nasa_phm_score": {
+        "formula": "sum(exp(-d/13.0)-1 if d<0 else exp(d/10.0)-1), d=y_pred-y_true",
+        "early_tau": 13.0,
+        "late_tau": 10.0,
+        "max_exp_arg_clip": 50.0,
+        "num_clipped_samples": 168,
+        "score_sum": 1.0683470830925898e+24,
+        "score_mean": 5.027515685141599e+20,
+        "early_prediction_fraction": 0.9887058823529412,
+        "late_prediction_fraction": 0.011294117647058824
+      }
+    },
+    "health_index_metrics": {
+      "monotonicity": 0.05243619489559165,
+      "spearman_rho_vs_time": -0.6608634663973373,
+      "diff_std": 0.6237173741138583,
+      "trend_stability": 0.9876698364548846,
+      "start_hi": 55.58903133723977,
+      "end_hi": 26.571889174312837,
+      "min_hi": 8.319597653539637,
+      "max_hi": 58.904277396976276
+    },
+    "final_snapshot_status": "CRITICAL",
+    "warning_trigger_count": 0,
+    "critical_trigger_count": 2154
+  },
+  "mojo_benchmarks": {
+    "mojo_available": true,
+    "mojo_load_error": null,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 3050",
+    "batches": {
+      "batch_1": {
+        "batch_size": 1,
+        "signal_length": 20480,
+        "python_scipy_ms": 2.9772,
+        "python_peak_tracemalloc_kb": 336.93,
+        "pytorch_cpu_ms": 0.2354,
+        "pytorch_cpu_max_abs_diff": 3.007382627373545e-07,
+        "pytorch_cuda_ms": 0.4419,
+        "pytorch_cuda_max_abs_diff": 2.7643969824353576e-07,
+        "mojo_cpu_backend": "mojo_cpu",
+        "mojo_cpu_ms": 0.3141,
+        "mojo_cpu_max_abs_diff": 1.760988954657705e-07,
+        "mojo_cpu_speedup_vs_python": 9.48,
+        "mojo_gpu_backend": "mojo_cuda",
+        "mojo_gpu_ms": 13.421,
+        "mojo_gpu_max_abs_diff": 1.760988954657705e-07,
+        "mojo_gpu_speedup_vs_python": 0.22
+      },
+      "batch_64": {
+        "batch_size": 64,
+        "signal_length": 20480,
+        "python_scipy_ms": 184.7885,
+        "python_peak_tracemalloc_kb": 393.69,
+        "pytorch_cpu_ms": 3.3472,
+        "pytorch_cpu_max_abs_diff": 8.890456153487492e-07,
+        "pytorch_cuda_ms": 5.1349,
+        "pytorch_cuda_max_abs_diff": 9.319486160563883e-07,
+        "mojo_cpu_backend": "mojo_cpu",
+        "mojo_cpu_ms": 3.1075,
+        "mojo_cpu_max_abs_diff": 2.347605381203266e-07,
+        "mojo_cpu_speedup_vs_python": 59.46,
+        "mojo_gpu_backend": "mojo_cuda",
+        "mojo_gpu_ms": 40.0933,
+        "mojo_gpu_max_abs_diff": 2.347605381203266e-07,
+        "mojo_gpu_speedup_vs_python": 4.61
+      }
+    },
+    "results": {
+      "time_stats_b64": {
+        "python_ms": 184.7885,
+        "mojo_ms": 3.1075
+      },
+      "window_rms_b64": {
+        "python_ms": 2.738,
+        "mojo_ms": 1.569,
+        "max_abs_diff": 7.411782382282794e-09
+      },
+      "time_stats_b64_gpu": {
+        "python_ms": 5.1349,
+        "mojo_ms": 40.0933
+      }
+    }
+  },
+  "max_benchmarks": {
+    "batch_size": 32,
+    "seq_length": 32,
+    "pytorch_cpu_ms": 2.3253,
+    "pytorch_gpu_ms": 0.8444,
+    "max_cpu_ms": 14.134,
+    "max_gpu_ms": 29.1049,
+    "max_ms": 29.1049,
+    "max_compilation_targets": {
+      "cpu": {
+        "compiled": true,
+        "device": "Device(type=cpu,id=0)",
+        "ae_mse_max_abs_diff_vs_pytorch": 1.7881393432617188e-07,
+        "gru_rul_max_abs_diff_vs_pytorch": 9.5367431640625e-07,
+        "batch32_latency_ms": 14.134,
+        "exported_mef_files": [
+          "bearing_autoencoder_max-64d14afbc643.mef",
+          "bearing_gru_step_max-00f6617a4312.mef",
+          "bearing_gru_step_max-adfedd0eee93.mef"
+        ]
+      },
+      "gpu": {
+        "compiled": true,
+        "device": "Device(type=gpu,id=0)",
+        "ae_mse_max_abs_diff_vs_pytorch": 2.384185791015625e-07,
+        "gru_rul_max_abs_diff_vs_pytorch": 3.814697265625e-06,
+        "batch32_latency_ms": 29.1049,
+        "exported_mef_files": [
+          "bearing_autoencoder_max-788c30caaaa3.mef",
+          "bearing_gru_step_max-26ab256e3304.mef",
+          "bearing_gru_step_max-96bb790bf90f.mef"
+        ]
+      }
+    }
+  },
+  "single_sequence_inference_latency_ms": 224.185,
+  "stage_timings_seconds": {
+    "dataset_inspection_s": 0.0,
+    "feature_extraction_set2_s": 0.022,
+    "train_autoencoder_s": 89.769,
+    "train_gru_s": 78.889,
+    "max_compilation_s": 119.489,
+    "evaluation_set1_s": 0.464,
+    "mojo_benchmark_s": 7.323,
+    "max_benchmark_s": 0.062,
+    "plotting_s": 4.318,
+    "total_pipeline_s": 306.364
+  },
+  "gpu_memory_mb": {
+    "AE Peak VRAM": 17.546,
+    "GRU Peak VRAM": 21.737,
+    "Current Allocated": 18.428,
+    "Current Reserved": 124.0
+  },
+  "saved_models_dir": "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/Models",
+  "artifact_checksums_sha256": {
+    "autoencoder_best.pt": "3a1359ab2622052995601b01aa0c4e1438677501456de22af46eefc314db0a22",
+    "gru_rul_best.pt": "ce66a604355aa4bf0cd0659a5dceb91458ca751c523e57c01d046600c6980e14",
+    "model_bundle.pt": "931531753a1994073b9bb35397978cc4a2693276c224f1ebd7bc6d993aac835a",
+    "scaler.pkl": "e9c08efed10be3dcb2562c2315a11c265236c7729ae8de95ac2541d3a62fe1e4",
+    "gru_scaler.pkl": "3d14eba4c6d7c26fcb9aef8afe9bcec9da1cb2cc7fd70e399375238296ecc635",
+    "threshold_config.json": "753c8c36cc686b71768d6732a1ba5c72cba3a3ad0b8da40f7fb6145a3b5f8dd6",
+    "health_index_config.json": "2b0320288c0116eab5b954d2670f26a4b92e2d084e3313f83c589152634bafae",
+    "feature_schema.json": "395c332c4878462cd9a920253162f256bd593fa6f3d0dea8123afc6ef087e415",
+    "model_config.json": "f6e07f43540053d573f9f255d0da2873b1f3bd2e9933d96e848bbe9c442f3235"
+  },
+  "generated_plots": [
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/01_raw_vibration_snapshots.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/02_rms_degradation.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/03_kurtosis_degradation.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/04_rms_kurtosis_thresholds.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/05_peak_and_crest_factor.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/06_fft_spectrum_comparison.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/07_envelope_spectrum_comparison.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/08_spectral_kurtosis_analysis.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/09_autoencoder_loss.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/10_autoencoder_reconstruction_timeline.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/11_health_index_curve.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/12_gru_training_history.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/13_set2_val_actual_vs_predicted_rul.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/14_set2_val_error_distribution.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/15a_bearing3_actual_vs_predicted_rul.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/15b_bearing4_actual_vs_predicted_rul.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/15c_bearing3_health_index.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/15d_bearing4_health_index.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/16_cross_bearing_comparison.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/17_mojo_max_benchmark_comparison.png",
+    "/home/hari/Ecrio_Projects/Bearing_RUL_Predictor/results/plots/18_gpu_memory_and_timing_report.png"
+  ],
+  "scientific_limitations": [
+    "Only 1 independent bearing trajectory (Set 2 Bearing 1, 163.83 h) is used for training.",
+    "Set 1 runs over 827.56 wall-clock hours with 21 acquisition gaps >1 h (totaling >22 days of unknown downtime/stoppages), creating severe domain and scale shift relative to Set 2.",
+    "Because true machine operating vs stopped time during Set 1 gaps cannot be verified from filenames alone, cycle counts use the documented nominal 2,000 RPM assumption.",
+    "Thousands of snapshots from one bearing do not equal thousands of independent bearing lifetimes; universal industrial generalization is not claimed."
+  ]
+}

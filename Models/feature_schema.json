@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0.0",
+  "sampling_rate_hz": 20000,
+  "expected_snapshot_length": 20480,
+  "kurtosis_convention": "excess",
+  "kurtosis_definition": "Fisher excess kurtosis: E[(X-mu)^4]/sigma^4 - 3 (Gaussian = 0.0)",
+  "scaler_method": "standard_with_domain_variance_floor",
+  "num_features": 37,
+  "feature_names": [
+    "rms",
+    "mean",
+    "std",
+    "variance",
+    "min",
+    "max",
+    "abs_peak",
+    "peak_to_peak",
+    "skewness",
+    "kurtosis",
+    "crest_factor",
+    "fft_dominant_freq_hz",
+    "fft_dominant_amp",
+    "fft_spectral_centroid_hz",
+    "fft_spectral_bandwidth_hz",
+    "fft_spectral_entropy",
+    "fft_total_energy",
+    "fft_low_band_energy_ratio",
+    "fft_mid_band_energy_ratio",
+    "fft_high_band_energy_ratio",
+    "env_rms",
+    "env_peak",
+    "env_mean",
+    "env_kurtosis_excess",
+    "env_dom_freq_hz",
+    "env_dom_amp",
+    "env_modulation_energy",
+    "env_peak_to_mean_ratio",
+    "sk_max",
+    "sk_mean",
+    "sk_pos_mean",
+    "sk_std",
+    "sk_peak_freq_hz",
+    "sk_centroid_freq_hz",
+    "sk_band_low_hz",
+    "sk_band_high_hz",
+    "sk_positive_energy"
+  ],
+  "features": [
+    {
+      "name": "rms",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "mean",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "std",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "variance",
+      "unit": "g^2",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "min",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "max",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "abs_peak",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "peak_to_peak",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "skewness",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "kurtosis",
+      "unit": "dimensionless (excess)",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "crest_factor",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "time",
+      "normalize": true
+    },
+    {
+      "name": "fft_dominant_freq_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_dominant_amp",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_spectral_centroid_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_spectral_bandwidth_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_spectral_entropy",
+      "unit": "bits_norm",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_total_energy",
+      "unit": "g^2",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_low_band_energy_ratio",
+      "unit": "ratio",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_mid_band_energy_ratio",
+      "unit": "ratio",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "fft_high_band_energy_ratio",
+      "unit": "ratio",
+      "dtype": "float64",
+      "group": "frequency",
+      "normalize": true
+    },
+    {
+      "name": "env_rms",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_peak",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_mean",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_kurtosis_excess",
+      "unit": "dimensionless (excess)",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_dom_freq_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_dom_amp",
+      "unit": "g",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_modulation_energy",
+      "unit": "g^2",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "env_peak_to_mean_ratio",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "envelope",
+      "normalize": true
+    },
+    {
+      "name": "sk_max",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_mean",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_pos_mean",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_std",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_peak_freq_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_centroid_freq_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_band_low_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_band_high_hz",
+      "unit": "Hz",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    },
+    {
+      "name": "sk_positive_energy",
+      "unit": "dimensionless",
+      "dtype": "float64",
+      "group": "spectral_kurtosis",
+      "normalize": true
+    }
+  ]
+}
