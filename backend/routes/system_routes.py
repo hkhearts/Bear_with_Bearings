@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 
 from Training.config import EXPERIMENTS
-from api.services.lab_service import LAB_SERVICE
+from backend.services.lab_service import LAB_SERVICE
 
 
 router = APIRouter(prefix="/api", tags=["system"])

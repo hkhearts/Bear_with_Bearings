@@ -8,10 +8,10 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 
 from Training.data_loader import extract_bearing_channels, load_snapshot_matrix
-from api.schemas.lab_schemas import ExperimentInitRequest, ReplayControlRequest
-from api.services.lab_service import LAB_SERVICE
-from api.services.signal_service import compute_snapshot_visual_signals
-from api.simulator.replay_engine import ReplayManager
+from backend.schemas.lab_schemas import ExperimentInitRequest, ReplayControlRequest
+from backend.services.lab_service import LAB_SERVICE
+from backend.services.signal_service import compute_snapshot_visual_signals
+from backend.simulator.replay_engine import ReplayManager
 
 
 router = APIRouter(prefix="/api/experiments", tags=["experiments"])

@@ -10,12 +10,12 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from api.routes.experiment_routes import REPLAY_MANAGER, router as experiment_router
-from api.routes.history_routes import router as history_router
-from api.routes.inference_routes import router as inference_router
-from api.routes.system_routes import router as system_router
-from api.services.lab_service import LAB_SERVICE
-from api.websocket.sim_ws import router as ws_router
+from backend.routes.experiment_routes import REPLAY_MANAGER, router as experiment_router
+from backend.routes.history_routes import router as history_router
+from backend.routes.inference_routes import router as inference_router
+from backend.routes.system_routes import router as system_router
+from backend.services.lab_service import LAB_SERVICE
+from backend.websocket.sim_ws import router as ws_router
 
 
 @asynccontextmanager

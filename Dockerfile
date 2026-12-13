@@ -27,4 +27,4 @@ RUN mkdir -p /app/results/experiments /app/results/logs && chown -R user:user /a
 USER user
 EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-7860}"]
+CMD ["sh", "-c", "uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-7860}"]

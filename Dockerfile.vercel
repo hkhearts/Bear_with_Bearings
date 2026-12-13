@@ -20,7 +20,7 @@ WORKDIR /app
 COPY requirements-backend.txt /app/requirements-backend.txt
 RUN pip install --upgrade pip && pip install -r /app/requirements-backend.txt
 
-COPY api/ /app/api/
+COPY backend/ /app/backend/
 COPY Training/ /app/Training/
 COPY Mojo/ /app/Mojo/
 COPY MAX/ /app/MAX/
@@ -34,4 +34,4 @@ RUN mkdir -p /app/results/experiments /app/results/logs
 
 EXPOSE 80
 
-CMD ["sh", "-c", "uvicorn api.app:app --host 0.0.0.0 --port ${PORT:-80}"]
+CMD ["sh", "-c", "uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-80}"]

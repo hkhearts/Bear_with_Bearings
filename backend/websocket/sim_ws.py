@@ -7,7 +7,7 @@ from typing import Any
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
-from api.routes.experiment_routes import REPLAY_MANAGER
+from backend.routes.experiment_routes import REPLAY_MANAGER
 
 
 router = APIRouter(tags=["websocket"])

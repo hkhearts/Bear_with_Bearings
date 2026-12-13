@@ -15,9 +15,9 @@ from Training.data_loader import extract_bearing_channels, load_snapshot_matrix
 from Training.feature_extraction import extract_bearing_snapshot_features
 from Training.inference_engine import predict_bearing_rul
 from Training.threshold_engine import STATUS_CRITICAL, STATUS_HEALTHY, STATUS_WARNING, resolve_effective_thresholds
-from api.schemas.lab_schemas import ExperimentInitRequest, SimulationState
-from api.services.lab_service import FeatureSnapshotRecord, LabService
-from api.services.signal_service import compute_snapshot_visual_signals
+from backend.schemas.lab_schemas import ExperimentInitRequest, SimulationState
+from backend.services.lab_service import FeatureSnapshotRecord, LabService
+from backend.services.signal_service import compute_snapshot_visual_signals
 
 
 def _derive_machine_condition(threshold_status: str, health_index: float, rul_hours: float | None) -> str:

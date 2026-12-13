@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 import numpy as np
 import pytest
 
-from api.app import app
+from backend.app import app
 
 
 @pytest.fixture(scope="module")
@@ -157,9 +157,9 @@ def test_synthetic_stress_labeled_separately(client: TestClient) -> None:
 
 def test_cloud_feature_fallback_without_raw_dataset(tmp_path) -> None:
     """When 7.1GB raw NASA data is absent on cloud hosts, replay runs cleanly on verified feature CSVs."""
-    from api.schemas.lab_schemas import ExperimentInitRequest
-    from api.services.lab_service import LabService
-    from api.simulator.replay_engine import SimulationSession
+    from backend.schemas.lab_schemas import ExperimentInitRequest
+    from backend.services.lab_service import LabService
+    from backend.simulator.replay_engine import SimulationSession
 
     cloud_lab = LabService(device="cpu")
     cloud_lab.paths.raw_dir = tmp_path / "missing_raw"

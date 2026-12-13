@@ -11,10 +11,10 @@ import numpy as np
 from Training.config import EXPERIMENTS
 from Training.data_loader import extract_bearing_channels, load_snapshot_matrix
 from Training.inference_engine import predict_bearing_rul
-from api.schemas.lab_schemas import DirectInferenceRequest, SyntheticStressRequest
-from api.services.csv_service import parse_and_validate_vibration_csv, run_csv_inference
-from api.services.lab_service import FeatureSnapshotRecord, LAB_SERVICE
-from api.services.signal_service import compute_snapshot_visual_signals
+from backend.schemas.lab_schemas import DirectInferenceRequest, SyntheticStressRequest
+from backend.services.csv_service import parse_and_validate_vibration_csv, run_csv_inference
+from backend.services.lab_service import FeatureSnapshotRecord, LAB_SERVICE
+from backend.services.signal_service import compute_snapshot_visual_signals
 
 
 router = APIRouter(prefix="/api/inference", tags=["inference"])

@@ -125,7 +125,7 @@ Supports `RAW`, `FEATURE`, and `HYBRID` modes (validating consistency when both 
 
 ---
 
-## 8. BEARING LAB Interactive Simulator (`api/` + `frontend/`)
+## 8. BEARING LAB Interactive Simulator (`backend/` + `frontend/`)
 
 The interactive retro-industrial laboratory wraps the frozen `Models/` bundle and `Training/inference_engine.py` without retraining or modifying checkpoints.
 
@@ -134,7 +134,7 @@ The interactive retro-industrial laboratory wraps the frozen `Models/` bundle an
 - **Backend (FastAPI + Uvicorn)**:
   ```bash
   cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor
-  .venv/bin/uvicorn api.app:app --host 0.0.0.0 --port 8000
+  .venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
   ```
 - **Frontend Development Server (Vite + React, proxies `/api` and `/ws` to `:8000`)**:
   ```bash

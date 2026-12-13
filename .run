@@ -16,7 +16,7 @@
 Backend (FastAPI + Uvicorn) — serves API + WebSocket + built UI (frontend/dist/):
 
 cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor
-.venv/bin/uvicorn api.app:app --host 0.0.0.0 --port 8000
+.venv/bin/uvicorn backend.app:app --host 0.0.0.0 --port 8000
 Then open http://localhost:8000/.
 
 Frontend Dev Server (Vite HMR + API/WS Proxy to :8000):

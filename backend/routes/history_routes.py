@@ -8,10 +8,10 @@ from typing import Any
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import PlainTextResponse
 
-from api.repositories.experiment_repo import ExperimentRepository
-from api.routes.experiment_routes import REPLAY_MANAGER
-from api.schemas.lab_schemas import SaveExperimentRequest
-from api.services.lab_service import LAB_SERVICE
+from backend.repositories.experiment_repo import ExperimentRepository
+from backend.routes.experiment_routes import REPLAY_MANAGER
+from backend.schemas.lab_schemas import SaveExperimentRequest
+from backend.services.lab_service import LAB_SERVICE
 
 
 router = APIRouter(prefix="/api/history", tags=["history"])
