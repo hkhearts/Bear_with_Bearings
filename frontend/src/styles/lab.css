@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #111713;
+    --bg-secondary: #18211c;
+    --bg-panel: #202b24;
+    --border-panel: #53604e;
+    --brass: #b89b62;
+    --amber: #f0b94b;
+    --phosphor: #a4d69b;
+    --cream: #d8d2be;
+    --warn: #e49b47;
+    --crit: #d65c52;
+    --muted: #909b8c;
+  }
+
+  body {
+    font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    background-color: #111713;
+    color: #d8d2be;
+  }
+}
+
+.font-heading {
+  font-family: "Barlow Condensed", "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.font-mono-tech {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT / instrumentation surface grid and scanlines */
+.lab-surface {
+  background-color: #111713;
+  background-image:
+    linear-gradient(rgba(83, 96, 78, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(83, 96, 78, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.instrument-panel {
+  background: linear-gradient(180deg, #222e26 0%, #1c2620 100%);
+  border: 1px solid #53604e;
+  box-shadow: inset 0 1px 0 rgba(216, 210, 190, 0.06), 0 2px 6px rgba(0, 0, 0, 0.45);
+  border-radius: 3px;
+}
+
+.recessed-well {
+  background-color: #0e1410;
+  border: 1px solid #3c4738;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+  border-radius: 2px;
+}
+
+.crt-scanlines {
+  position: relative;
+}
+
+.crt-scanlines::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.14) 0px,
+    rgba(0, 0, 0, 0.14) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.35;
+}
+
+.phosphor-glow {
+  text-shadow: 0 0 8px rgba(164, 214, 155, 0.35);
+}
+
+.amber-glow {
+  text-shadow: 0 0 8px rgba(240, 185, 75, 0.38);
+}
+
+.critical-glow {
+  text-shadow: 0 0 10px rgba(214, 92, 82, 0.5);
+}
+
+/* Custom range slider styled as precision lab fader */
+input[type="range"].lab-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #101612;
+  height: 6px;
+  border: 1px solid #53604e;
+  border-radius: 2px;
+}
+
+input[type="range"].lab-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  background: linear-gradient(180deg, #d8be85 0%, #9b7f48 100%);
+  border: 1px solid #2b2416;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+@keyframes shaft-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rig-vibrate {
+  0%, 100% { transform: translate(0px, 0px); }
+  25% { transform: translate(var(--vib-amp, 0.5px), calc(var(--vib-amp, 0.5px) * -0.7)); }
+  50% { transform: translate(calc(var(--vib-amp, 0.5px) * -0.8), var(--vib-amp, 0.5px)); }
+  75% { transform: translate(var(--vib-amp, 0.5px), var(--vib-amp, 0.5px)); }
+}
+
+.animate-rig-vibrate {
+  animation: rig-vibrate var(--vib-period, 0.16s) linear infinite;
+}

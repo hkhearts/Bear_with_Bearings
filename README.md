@@ -122,3 +122,35 @@ Supports `RAW`, `FEATURE`, and `HYBRID` modes (validating consistency when both 
 1. **Single Training Trajectory**: Only `2nd_test` Bearing 1 (`163.83 h`, outer-race failure) is used for training; thousands of snapshots from one bearing do not represent thousands of independent bearing lifetimes.
 2. **Cross-Bearing & Acquisition-Gap Shift**: Set 1 spans `827.56 h` wall-clock time (`21` gaps `> 1 h` totaling `483.94 h` of unknown machine stoppages/downtime) and features a `-0.113 V` DAQ DC offset plus different defect modes (inner-race and roller-element), causing negative `R²` on raw wall-clock RUL predictions while the Autoencoder Health Index maintains strong monotonic degradation correlation (`Spearman ρ = -0.8947` on Bearing 3, `-0.6609` on Bearing 4).
 3. **Shaft Revolution Conversion**: `predicted_rul_cycles` assumes constant `2,000 RPM` (`predicted_rul_minutes * 2000`) and is explicitly labeled as an estimate rather than verified operating cycles when downtime is unknown.
+
+---
+
+## 8. BEARING LAB Interactive Simulator (`api/` + `frontend/`)
+
+The interactive retro-industrial laboratory wraps the frozen `Models/` bundle and `Training/inference_engine.py` without retraining or modifying checkpoints.
+
+### Startup Commands
+
+- **Backend (FastAPI + Uvicorn)**:
+  ```bash
+  cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor
+  .venv/bin/uvicorn api.app:app --host 0.0.0.0 --port 8000
+  ```
+- **Frontend Development Server (Vite + React, proxies `/api` and `/ws` to `:8000`)**:
+  ```bash
+  cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor/frontend
+  PATH="$HOME/.local/bin:$PATH" npm run dev
+  ```
+- **Production Frontend Build** (served directly at `http://localhost:8000/` by FastAPI when `frontend/dist/` exists):
+  ```bash
+  cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor/frontend
+  PATH="$HOME/.local/bin:$PATH" npm run build
+  ```
+
+### API Endpoints
+
+- **System & Datasets**: `GET /api/status`, `GET /api/diagnostics`, `GET /api/datasets`, `GET /api/datasets/{experiment_name}/preview`
+- **Simulation Replay**: `POST /api/experiments/init`, `GET /api/experiments/active`, `GET /api/experiments/{session_id}/state`, `POST /api/experiments/{session_id}/control`, `GET /api/experiments/{session_id}/snapshot/{snapshot_index}`, `GET /api/experiments/{session_id}/alerts`, `DELETE /api/experiments/{session_id}`
+- **Live & What-If Inference**: `POST /api/inference/predict`, `POST /api/inference/csv/preview`, `POST /api/inference/csv/run`, `POST /api/inference/whatif/synthetic-stress`
+- **Experiment History**: `GET /api/history`, `POST /api/history/save`, `GET /api/history/{experiment_id}`, `GET /api/history/{experiment_id}/export/csv`
+- **Real-Time Telemetry**: `WS /ws/simulation/{session_id}`

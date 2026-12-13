@@ -8,6 +8,8 @@ __pycache__/
 Dataset/
 dataset/raw/
 dataset/processed/
-dataset/features/
 results/logs/
+results/experiments/
+frontend/node_modules/
+frontend/dist/
 *.Zone.Identifier

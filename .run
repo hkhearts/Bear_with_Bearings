@@ -9,3 +9,23 @@
 
 # Standalone inference check (e.g., forcing CPU)
 .venv/bin/python main.py --mode infer --device cpu
+
+
+// Startup commands
+3. Startup Commands & Environment Notes
+Backend (FastAPI + Uvicorn) — serves API + WebSocket + built UI (frontend/dist/):
+
+cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor
+.venv/bin/uvicorn api.app:app --host 0.0.0.0 --port 8000
+Then open http://localhost:8000/.
+
+Frontend Dev Server (Vite HMR + API/WS Proxy to :8000):
+
+cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor/frontend
+PATH="$HOME/.local/bin:$PATH" npm run dev
+Then open http://localhost:5173/.
+
+Production Frontend Rebuild:
+
+cd /home/hari/Ecrio_Projects/Bearing_RUL_Predictor/frontend
+PATH="$HOME/.local/bin:$PATH" npm run build
