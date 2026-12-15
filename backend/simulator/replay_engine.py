@@ -148,19 +148,28 @@ class SimulationSession:
                 bundle=self.lab.bundle,
             )
             samples_per_snap = self.spec.expected_samples
-            visuals = (
-                {
-                    "mode": "PRE_EXTRACTED_FEATURES_CLOUD",
-                    "notice": "Cloud replay uses verified pre-extracted NASA IMS features (7.1 GB raw waveforms excluded). Upload a vibration CSV or run locally for raw time waveforms.",
-                    "waveform": {"time_ms": [], "amplitude": [], "original_samples": samples_per_snap, "displayed_points": 0},
-                    "fft_spectrum": {"freqs_hz": [], "amplitudes": []},
-                    "envelope_spectrum": {"freqs_hz": [], "amplitudes": [], "peaks": []},
-                    "spectral_kurtosis": {"freqs_hz": [], "sk_values": [], "max_sk": cur_feats.get("sk_max", 0.0), "peak_freq_hz": cur_feats.get("sk_peak_freq_hz", 0.0)},
-                    "mojo_stats": {"backend": "PRE_EXTRACTED_FEATURES", "compute_time_ms": 0.0},
-                }
-                if include_visuals
-                else None
-            )
+            if include_visuals:
+                visuals = self.lab.get_cloud_visual_signals(
+                    self.req.experiment_name, self.req.bearing_name, idx, cur_feats
+                )
+                if visuals is None:
+                    visuals = {
+                        "waveform": {"time_ms": [], "amplitude": [], "original_samples": samples_per_snap, "displayed_points": 0},
+                        "fft_spectrum": {"freqs_hz": [], "magnitudes": [], "backend": "python_numpy_rfft"},
+                        "envelope_spectrum": {"freqs_hz": [], "magnitudes": [], "bandpass_hz": [0.0, 0.0], "backend": "python_scipy_hilbert"},
+                        "spectral_kurtosis": {
+                            "freqs_hz": [],
+                            "sk_values": [],
+                            "peak_freq_hz": float(cur_feats.get("sk_peak_freq_hz", 0.0)),
+                            "peak_sk": float(cur_feats.get("sk_max", 0.0)),
+                            "optimal_band_hz": [float(cur_feats.get("sk_band_low_hz", 0.0)), float(cur_feats.get("sk_band_high_hz", 0.0))],
+                            "backend": "python_scipy_stft_sk",
+                        },
+                        "mojo_time_stats": {"values": {}, "backend": "numpy_fallback"},
+                        "signal_processing_ms": 0.0,
+                    }
+            else:
+                visuals = None
         else:
             mat = load_snapshot_matrix(rec.filepath, expected_channels=self.spec.expected_channels)
             bearing_sig = extract_bearing_channels(mat, self.channel_indices)

@@ -176,7 +176,10 @@ def test_cloud_feature_fallback_without_raw_dataset(tmp_path) -> None:
     )
     snap0 = sess._compute_snapshot(0, include_visuals=True)
     assert snap0["data_source_mode"] == "PRE_EXTRACTED_FEATURES_CLOUD"
-    assert snap0["signals"]["mode"] == "PRE_EXTRACTED_FEATURES_CLOUD"
+    assert len(snap0["signals"]["waveform"]["time_ms"]) == 600
+    assert len(snap0["signals"]["fft_spectrum"]["magnitudes"]) > 100
+    assert len(snap0["signals"]["envelope_spectrum"]["magnitudes"]) > 100
+    assert len(snap0["signals"]["spectral_kurtosis"]["sk_values"]) > 50
     assert snap0["inference"]["rul_available"] is False
 
     import asyncio

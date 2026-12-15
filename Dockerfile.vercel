@@ -26,6 +26,7 @@ COPY Mojo/ /app/Mojo/
 COPY MAX/ /app/MAX/
 COPY Models/ /app/Models/
 COPY dataset/features/ /app/dataset/features/
+COPY dataset/cloud_visuals/ /app/dataset/cloud_visuals/
 COPY dataset/inspected/ /app/dataset/inspected/
 COPY results/metrics/ /app/results/metrics/
 COPY --from=frontend-builder /app/frontend/dist /app/frontend/dist

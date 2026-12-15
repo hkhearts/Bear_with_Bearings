@@ -11,11 +11,12 @@ import time
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 import torch
 
 from MAX.compatibility_checks.check_max_env import check_max_and_mojo_compatibility
-from Mojo.python_bindings.mojo_ops import get_mojo_op_library
+from Mojo.python_bindings.mojo_ops import TIME_STAT_NAMES, get_mojo_op_library
 from Training.config import EXPERIMENTS, PathConfig, PipelineConfig
 from Training.data_loader import SnapshotRecord, list_snapshot_records, verify_required_dataset
 from Training.feature_extraction import FEATURE_METADATA
@@ -46,6 +47,7 @@ class LabService:
         self.device_pref = device
         self._records_cache: dict[str, list[SnapshotRecord]] = {}
         self._feature_records_cache: dict[tuple[str, str], list[FeatureSnapshotRecord]] = {}
+        self._cloud_visuals_cache: dict[tuple[str, str], dict[str, np.ndarray] | None] = {}
         self._inspection_cache: dict[str, Any] | None = None
         self._compat_cache: dict[str, Any] | None = None
         self._cuda_cache: dict[str, Any] | None = None
@@ -65,7 +67,11 @@ class LabService:
         compat_path = self.paths.root / "MAX" / "compatibility_checks" / "max_compatibility_report.json"
         if compat_path.exists():
             try:
-                self._compat_cache = json.loads(compat_path.read_text(encoding="utf-8"))
+                saved = json.loads(compat_path.read_text(encoding="utf-8"))
+                if bool(torch.cuda.is_available()) == bool(saved.get("torch_cuda_available")):
+                    self._compat_cache = saved
+                else:
+                    self._compat_cache = check_max_and_mojo_compatibility()
             except Exception:
                 self._compat_cache = check_max_and_mojo_compatibility()
         else:
@@ -125,6 +131,75 @@ class LabService:
         if feat_records:
             return list(feat_records), "PRE_EXTRACTED_FEATURES_CLOUD"
         return [], "UNAVAILABLE"
+
+    def get_cloud_visual_signals(
+        self,
+        experiment_name: str,
+        bearing_name: str,
+        idx: int,
+        cur_feats: dict[str, float],
+    ) -> dict[str, Any] | None:
+        """Load compact real NASA IMS visual signals (waveform/FFT/envelope/SK) when raw files are absent."""
+        key = (experiment_name, bearing_name)
+        if key not in self._cloud_visuals_cache:
+            slug = bearing_name.lower().replace("_", "")
+            npz_path = self.paths.root / "dataset" / "cloud_visuals" / f"{experiment_name}_{slug}_visuals.npz"
+            if not npz_path.exists():
+                self._cloud_visuals_cache[key] = None
+            else:
+                with np.load(npz_path, allow_pickle=False) as z:
+                    self._cloud_visuals_cache[key] = {k: z[k] for k in z.files}
+
+        archive = self._cloud_visuals_cache[key]
+        if archive is None or idx < 0 or idx >= int(archive["waveforms"].shape[0]):
+            return None
+
+        t0 = time.perf_counter()
+        wf_t = [round(float(v), 3) for v in archive["wf_time_ms"]]
+        wf_y = [round(float(v), 5) for v in archive["waveforms"][idx]]
+        fft_f = [round(float(v), 2) for v in archive["fft_freqs_hz"]]
+        fft_m = [round(float(v), 6) for v in archive["fft_mags"][idx]]
+        env_f = [round(float(v), 2) for v in archive["env_freqs_hz"]]
+        env_m = [round(float(v), 6) for v in archive["env_mags"][idx]]
+        sk_f = [round(float(v), 2) for v in archive["sk_freqs_hz"]]
+        sk_v = [round(float(v), 4) for v in archive["sk_vals"][idx]]
+        meta = archive["meta"][idx]
+        mojo_time_stats = {
+            name: round(float(cur_feats.get(name, 0.0)), 6)
+            for name in TIME_STAT_NAMES
+        }
+        return {
+            "waveform": {
+                "time_ms": wf_t,
+                "amplitude": wf_y,
+                "original_samples": 20480,
+                "displayed_points": len(wf_y),
+            },
+            "fft_spectrum": {
+                "freqs_hz": fft_f,
+                "magnitudes": fft_m,
+                "backend": "python_numpy_rfft",
+            },
+            "envelope_spectrum": {
+                "freqs_hz": env_f,
+                "magnitudes": env_m,
+                "bandpass_hz": [round(float(meta[4]), 1), round(float(meta[5]), 1)],
+                "backend": "python_scipy_hilbert",
+            },
+            "spectral_kurtosis": {
+                "freqs_hz": sk_f,
+                "sk_values": sk_v,
+                "peak_freq_hz": round(float(meta[0]), 2),
+                "peak_sk": round(float(meta[1]), 4),
+                "optimal_band_hz": [round(float(meta[2]), 1), round(float(meta[3]), 1)],
+                "backend": "python_scipy_stft_sk",
+            },
+            "mojo_time_stats": {
+                "values": mojo_time_stats,
+                "backend": "numpy_fallback",
+            },
+            "signal_processing_ms": round((time.perf_counter() - t0) * 1000.0, 2),
+        }
 
     def get_dataset_inventory(self) -> dict[str, Any]:
         """Return verified metadata and role assignments for NASA IMS experiments."""

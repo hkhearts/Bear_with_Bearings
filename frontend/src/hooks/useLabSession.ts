@@ -63,6 +63,8 @@ export function useLabSession() {
   const [visualCountdownSeconds, setVisualCountdownSeconds] = useState<number | null>(null);
   const lastRulAnchorRef = useRef<{ baseSeconds: number; wallMs: number } | null>(null);
   const wsRef = useRef<WebSocket | null>(null);
+  const [wsReconnectTick, setWsReconnectTick] = useState(0);
+  const httpStepBusyRef = useRef(false);
   const soundEnabledRef = useRef(controls.soundAlerts);
   soundEnabledRef.current = controls.soundAlerts;
 
@@ -123,9 +125,11 @@ export function useLabSession() {
     };
   }, [applySessionSummary]);
 
-  // WebSocket lifecycle tied to session_id
+  // WebSocket lifecycle tied to session_id (with clean auto-reconnect on proxy/container drops)
   useEffect(() => {
     if (!session?.session_id) return;
+    let disposed = false;
+    let reconnectTimer: number | null = null;
     if (wsRef.current) {
       wsRef.current.close();
       wsRef.current = null;
@@ -193,14 +197,43 @@ export function useLabSession() {
           setError(String(msg.error));
         }
       },
-      setWsConnected
+      (connected) => {
+        setWsConnected(connected);
+        if (!connected && !disposed) {
+          reconnectTimer = window.setTimeout(() => {
+            if (!disposed) setWsReconnectTick((t) => t + 1);
+          }, 1500);
+        }
+      }
     );
     wsRef.current = ws;
     return () => {
+      disposed = true;
+      if (reconnectTimer !== null) window.clearTimeout(reconnectTimer);
       ws.close();
       if (wsRef.current === ws) wsRef.current = null;
     };
-  }, [session?.session_id, applySessionSummary]);
+  }, [session?.session_id, wsReconnectTick, applySessionSummary]);
+
+  // Resilient HTTP step/state fallback when WebSocket is disconnected during active replay
+  useEffect(() => {
+    const isRunning = session?.state === 'RUNNING' || session?.state === 'WARMING_UP';
+    if (!session?.session_id || wsConnected || !isRunning) return;
+    const intervalMs = Math.max(250, Math.round(1000 / Math.max(session.playback_speed || 1, 0.25)));
+    const id = window.setInterval(async () => {
+      if (httpStepBusyRef.current) return;
+      httpStepBusyRef.current = true;
+      try {
+        const updated = await labApi.getExperimentState(session.session_id);
+        applySessionSummary(updated);
+      } catch {
+        // ignore transient poll errors while WS reconnects
+      } finally {
+        httpStepBusyRef.current = false;
+      }
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [session?.session_id, session?.state, session?.playback_speed, wsConnected, applySessionSummary]);
 
   // Independent visual countdown timer (strictly interpolates from latest GRU prediction when active)
   useEffect(() => {
@@ -238,11 +271,39 @@ export function useLabSession() {
         applySessionSummary(updated);
         return updated;
       } catch (err) {
-        setError(err instanceof Error ? err.message : 'Control command failed');
+        const msg = err instanceof Error ? err.message : 'Control command failed';
+        // Transparent stateless recovery if cloud container recycled session memory
+        if (/not found|404/i.test(msg)) {
+          try {
+            const recreated = await labApi.initExperiment({
+              experiment_name: session.experiment_name as '2nd_test' | '1st_test',
+              bearing_name: session.bearing_name,
+              start_index: session.start_index,
+              end_index: session.end_index,
+              playback_speed: session.playback_speed,
+              nominal_rpm: session.nominal_rpm,
+              threshold_mode: session.threshold_mode,
+              auto_replay: session.auto_replay,
+            });
+            if (session.current_index > session.start_index && payload.action !== 'reset' && payload.action !== 'seek') {
+              await labApi.controlExperiment(recreated.session_id, {
+                action: 'seek',
+                seek_index: session.current_index,
+              });
+            }
+            const retried = await labApi.controlExperiment(recreated.session_id, payload);
+            applySessionSummary(retried);
+            return retried;
+          } catch (recoveryErr) {
+            setError(recoveryErr instanceof Error ? recoveryErr.message : msg);
+            return null;
+          }
+        }
+        setError(msg);
         return null;
       }
     },
-    [session?.session_id, applySessionSummary]
+    [session, applySessionSummary]
   );
 
   const updateControlSettings = useCallback((patch: Partial<ControlDisplaySettings>) => {

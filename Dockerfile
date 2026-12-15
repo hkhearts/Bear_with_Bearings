@@ -19,6 +19,7 @@ COPY --chown=user:user Mojo/ /app/Mojo/
 COPY --chown=user:user MAX/ /app/MAX/
 COPY --chown=user:user Models/ /app/Models/
 COPY --chown=user:user dataset/features/ /app/dataset/features/
+COPY --chown=user:user dataset/cloud_visuals/ /app/dataset/cloud_visuals/
 COPY --chown=user:user dataset/inspected/ /app/dataset/inspected/
 COPY --chown=user:user results/metrics/ /app/results/metrics/
 
